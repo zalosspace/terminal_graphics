@@ -108,10 +108,10 @@ int main() {
         float u1 =  (y2 - y3)*(x - x3)/detA - (x2 - x3)*(y - y3)/detA;
         float u2 = -(y1 - y3)*(x - x3)/detA + (x1 - x3)*(y - y3)/detA;
         float u3 = 1 - u1 - u2;
+        int r = r1*u1 + r2*u2 + r3*u3;
+        int g = g1*u1 + g2*u2 + g3*u3;
+        int b = b1*u1 + b2*u2 + b3*u3;
         if (u1 >= 0 && u2 >= 0 && u3 >= 0) {
-          int r = r1*u1 + r2*u2 + r3*u3;
-          int g = g1*u1 + g2*u2 + g3*u3;
-          int b = b1*u1 + b2*u2 + b3*u3;
           printf("\033[38;2;%d;%d;%dm█", r, g, b);
         }
         else {
